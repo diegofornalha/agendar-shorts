@@ -22,18 +22,18 @@ $P postado v150 "2027-02-17 12:00"             # programado (o padrão); vira "p
 $P postado v150 "2027-02-17 12:00" publicado   # já saiu
 $P postado v150 removido                       # saiu do canal (apagado, recusado, envio perdido); espera data nova
 $P postado v150 desmarcar                      # só para engano de marcação
-sh $HOME/.claude/skills/gerar-videos-biblia/scripts/pronto.sh andamento   # publica o registro (um commit só, no fim)
+sh $HOME/Desktop/vídeos/motor/ferramentas/andamento.sh   # publica o registro e o andamento (um commit só, no fim)
 ```
 
 - A data vai como `AAAA-MM-DD HH:MM`, na hora local. "16 de fev. de 2027" às 12:00 vira `2027-02-16 12:00`.
 - Programar de novo um vídeo removido é só marcar `postado vN "<data nova>"`: a postagem anterior fica no histórico dele.
-- O `pronto.sh andamento` recusa se houver outro arquivo em stage no motor; nesse caso, avise e não faça commit de mais nada.
+- O `andamento.sh` recusa se houver outro arquivo em stage no motor; nesse caso, avise e não faça commit de mais nada.
 
 ## Antes de começar
 
 0. **Bater o registro com o canal.** Rodar `$P postados` e comparar com a lista `/videos/short` (trecho 3 de
    `scripts/checks.js`). Vídeo marcado que não está mais no canal: `$P postado vN removido`. Vídeo no canal que não está
-   no registro (por exemplo, na primeira vez): marcar com a data que o Studio mostra. No fim, `pronto.sh andamento`.
+   no registro (por exemplo, na primeira vez): marcar com a data que o Studio mostra. No fim, `andamento.sh`.
 1. **Saber o próximo horário livre.** `$P postados` mostra os próximos horários livres (12:00 e 19:00, fuso local GMT-3).
    Confira com a lista `/videos/short` ordenada por data. **Os removidos vão primeiro**: reprograme cada um nos próximos
    horários livres antes de subir vídeo novo (se o arquivo for o mesmo, refaça o envio pelo fluxo abaixo).
@@ -89,7 +89,7 @@ aba do Studio ao mesmo tempo. Ver os donos das abas em `nav_abas`.
 - Abrir `/videos/short` e rodar o trecho 3 de `scripts/checks.js`. Cada vídeo da leva tem de estar "Programado" na data
   certa, sem "Rascunho". "Verificando…" logo depois do envio é normal.
 - Desligar o servidor: `pkill -f "agendar-shorts/scripts/serve.py"`.
-- Conferir `$P postados` (o total e o próximo horário livre) e publicar o registro: `pronto.sh andamento`.
+- Conferir `$P postados` (o total e o próximo horário livre) e publicar o registro: `sh $HOME/Desktop/vídeos/motor/ferramentas/andamento.sh`.
 - Atualizar a memória da agenda com o último vN, o último horário usado, o próximo horário livre e os pendentes.
 - Ao responder "quanto já foi postado", use o total do `$P postados` (ou do painel), não a contagem de cabeça.
 
@@ -103,6 +103,7 @@ aba do Studio ao mesmo tempo. Ver os donos das abas em `nav_abas`.
 | A aba some no meio | Abrir aba nova e conferir na lista o que já foi salvo |
 | O título ou a descrição volta ao padrão do canal | A espera de 2,5 s do upload.js existe para isso. Aumentar se acontecer |
 | A data salva ficou errada | Abrir `/video/<id>/edit`, clicar em Visibilidade, digitar a data e a hora, clicar em `#save-button` e depois em `ytcp-button#save` |
+| Aviso "ainda estamos verificando" ao programar | É normal: clicar em "Ok" e conferir com o trecho 2 ou na lista |
 | Um vídeo some do canal ou o YouTube o remove | `$P postado vN removido`; reprogramar nos próximos horários livres e marcar a data nova |
 | O app do meu-bot fechou | `open -a ~/Applications/meu-bot-staging.app` |
 
