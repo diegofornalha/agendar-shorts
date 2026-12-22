@@ -93,6 +93,21 @@ aba do Studio ao mesmo tempo. Ver os donos das abas em `nav_abas`.
    - **Não sair da página enquanto o envio não terminar.** Se a lista mostrar "Pendente / Retomar o envio", o envio
      foi cortado e é preciso refazer.
 
+## Quando a pessoa ajuda na aba
+
+A pessoa às vezes adianta passos clicando na mesma aba (escolhe a data, clica em "Programar"). O app avisa: a resposta
+seguinte de uma ferramenta do Navegador traz "A pessoa mexeu na sua aba…", com o que ela clicou (nome e seletor), em
+que campo digitou e para onde a página foi; se você ia clicar ou digitar, a ação volta recusada uma vez ("Não fiz esta
+ação…") para você ler a página antes.
+
+- **Não refaça o passo dela.** Leia a página e a lista de Shorts e siga do estado em que ficou.
+- **Marque no registro o que ela programou:** confira na lista o vídeo e a data, e rode `$P postado vN "AAAA-MM-DD HH:MM"`
+  e o `andamento.sh`. Sem isso a contagem do painel não baixa, mesmo com o vídeo já programado no canal.
+- **Aprenda o caminho.** Se o clique dela resolveu um passo em que você travava (a data, o calendário, o "Programar"),
+  o seletor que veio no aviso é o que funciona: use-o nos próximos vídeos e anote no Diário, com a data.
+- Se o aviso disser só que "a página mudou… sem clique da pessoa registrado", ninguém ajudou: é a barra de endereço
+  ou o próprio site. Só leia de novo.
+
 ## No fim
 
 - Abrir `/videos/short` e rodar o trecho 3 de `scripts/checks.js`. Cada vídeo da leva tem de estar "Programado" na data
