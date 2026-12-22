@@ -12,7 +12,8 @@ Fluxo testado com mais de 80 Shorts da série "Histórias da Bíblia" no canal "
 
 O que já foi para o canal fica em `~/Desktop/vídeos/motor/serie/postados.json`, um registro por vN com a data e o estado
 (`programado`, `publicado` ou `removido`). O módulo Vídeo bíblico mostra dele, no "Andamento da série", o total postado, o
-próximo a sair, até quando vai a agenda e os removidos que esperam data nova. **Não edite o arquivo à mão**; use os
+próximo a sair, até quando vai a agenda, os removidos que esperam data nova e **quanto falta programar** (três números:
+postados, prontos para programar e o total que falta, mais a lista dos prontos sem data). **Não edite o arquivo à mão**; use os
 comandos abaixo, sempre no Mac (onde fica `~/Desktop/vídeos`):
 
 ```sh
@@ -22,8 +23,14 @@ $P postado v150 "2027-02-17 12:00"             # programado (o padrão); vira "p
 $P postado v150 "2027-02-17 12:00" publicado   # já saiu
 $P postado v150 removido                       # saiu do canal (apagado, recusado, envio perdido); espera data nova
 $P postado v150 desmarcar                      # só para engano de marcação
-sh $HOME/Desktop/vídeos/motor/ferramentas/andamento.sh   # publica o registro e o andamento (um commit só, no fim)
+$P faltam                                      # quantos faltam programar e quais já estão prontos (a conta do painel)
+sh $HOME/Desktop/vídeos/motor/ferramentas/andamento.sh   # publica o registro e o andamento: depois de CADA marcação
 ```
+
+- **A contagem do painel só muda quando o andamento é publicado.** Por isso o `andamento.sh` roda logo depois de cada
+  `postado` (programado, removido ou desmarcado), não só no fim da leva: a pessoa clica em "Atualizar" no painel, ou
+  espera os 30 s dele, e já vê o número certo. Se você esquecer ou ele falhar, o maestro dos vídeos publica sozinho em
+  até 3 minutos quando o registro muda; mesmo assim, publique você.
 
 - A data vai como `AAAA-MM-DD HH:MM`, na hora local. "16 de fev. de 2027" às 12:00 vira `2027-02-16 12:00`.
 - Programar de novo um vídeo removido é só marcar `postado vN "<data nova>"`: a postagem anterior fica no histórico dele.
@@ -80,7 +87,9 @@ aba do Studio ao mesmo tempo. Ver os donos das abas em `nav_abas`.
    e não com `.click()` por JS.
 7. Rodar o trecho 2 de `scripts/checks.js`. Se aparecer "Vídeo programado … <data> às <hora>", está certo. Se o
    diálogo fechar sem essa mensagem, conferir na lista.
-8. **Marcar no registro** só depois da confirmação: `$P postado vN "AAAA-MM-DD HH:MM"`.
+8. **Marcar no registro** só depois da confirmação: `$P postado vN "AAAA-MM-DD HH:MM"`, e **publicar em seguida**:
+   `sh $HOME/Desktop/vídeos/motor/ferramentas/andamento.sh`. Um vídeo, uma marcação, uma publicação: é o que baixa em 1 o
+   "faltam programar" do painel na hora.
    - **Não sair da página enquanto o envio não terminar.** Se a lista mostrar "Pendente / Retomar o envio", o envio
      foi cortado e é preciso refazer.
 
@@ -89,9 +98,13 @@ aba do Studio ao mesmo tempo. Ver os donos das abas em `nav_abas`.
 - Abrir `/videos/short` e rodar o trecho 3 de `scripts/checks.js`. Cada vídeo da leva tem de estar "Programado" na data
   certa, sem "Rascunho". "Verificando…" logo depois do envio é normal.
 - Desligar o servidor: `pkill -f "agendar-shorts/scripts/serve.py"`.
-- Conferir `$P postados` (o total e o próximo horário livre) e publicar o registro: `sh $HOME/Desktop/vídeos/motor/ferramentas/andamento.sh`.
+- Conferir `$P postados` (o total, o próximo horário livre e, na última linha, quanto falta programar) e publicar o registro
+  mais uma vez: `sh $HOME/Desktop/vídeos/motor/ferramentas/andamento.sh` ("andamento: sem mudança" é o esperado se cada vídeo já foi publicado).
 - Atualizar a memória da agenda com o último vN, o último horário usado, o próximo horário livre e os pendentes.
 - Ao responder "quanto já foi postado", use o total do `$P postados` (ou do painel), não a contagem de cabeça.
+- Ao responder "quanto falta programar" ou "quais já posso programar", use o `$P faltam`: ele dá o total que falta, a
+  lista dos prontos sem data e quantos ainda estão em produção. Vídeo que você decidiu não enviar (cena repetida no
+  canal) continua nessa lista: diga isso à pessoa em vez de descontar de cabeça.
 
 ## Problemas conhecidos
 
